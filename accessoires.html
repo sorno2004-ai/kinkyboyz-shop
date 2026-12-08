@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINKYBOYZ – Accessoires</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    background:#080808;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+@keyframes neonStreifen{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.topbar{
+    text-align:center;
+    padding:10px;
+    background:#111;
+    color:#ddd;
+    font-size:12px;
+}
+
+header{
+    position:relative;
+    min-height:90px;
+    padding:12px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    background:#080808;
+}
+
+header::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg,#00c8ff,#8b00ff,#ff00c8,#00c8ff);
+    background-size:300% 100%;
+    animation:neonStreifen 8s infinite;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand img{
+    width:65px;
+    height:65px;
+    object-fit:contain;
+}
+
+.logo{
+    font-size:29px;
+    font-weight:900;
+    font-style:italic;
+    background:linear-gradient(90deg,#51d7ff,#8b00ff,#e000ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#d000ff;
+}
+
+.hero{
+    text-align:center;
+    padding:75px 20px 55px;
+}
+
+.hero-small{
+    letter-spacing:8px;
+    color:#aaa;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:clamp(32px,5vw,52px);
+    font-style:italic;
+}
+
+.purple{color:#c000ed}
+
+.hero p{
+    color:#aaa;
+    margin-top:15px;
+}
+
+.products{
+    padding:20px 7% 70px;
+}
+
+.products h2{
+    margin-bottom:25px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.product{
+    background:#111;
+    border:1px solid #292929;
+    border-radius:8px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.product:hover{
+    transform:translateY(-5px);
+    border-color:#b900ed;
+    box-shadow:0 0 15px #8e00a833;
+}
+
+.product-image{
+    height:230px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#171020,#090909,#151020);
+    font-size:75px;
+}
+
+.product-info{
+    padding:20px;
+    text-align:center;
+}
+
+.product-info h3{
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.product-info p{
+    color:#999;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.coming-soon{
+    display:inline-block;
+    margin-top:18px;
+    padding:9px 18px;
+    border:1px solid #c000ed;
+    border-radius:20px;
+    color:#d000ed;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:12px 25px;
+    border:1px solid #ce00ed;
+    border-radius:25px;
+    color:white;
+    text-decoration:none;
+}
+
+.back-btn:hover{background:#a000d5}
+
+footer{
+    padding:35px 20px;
+    text-align:center;
+    color:#888;
+    font-size:13px;
+    border-top:1px solid #292929;
+}
+
+@media(max-width:800px){
+    header{padding:12px 4%;flex-wrap:wrap}
+    .brand img{width:48px;height:48px}
+    .logo{font-size:22px}
+    nav{width:100%;gap:20px;padding:10px 0}
+    .product-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .product-image{height:160px}
+}
+
+@media(max-width:450px){
+    .product-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+📦 Kostenloser Versand ab 50 € | 🔒 Diskrete Verpackung
+</div>
+
+<header>
+    <div class="brand">
+        <img src="images/logo.png" alt="KINKYBOYZ Logo">
+        <div class="logo">KINKYBOYZ</div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#kalender">Kalender</a>
+        <a href="accessoires.html">Accessoires</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-small">KINKYBOYZ COLLECTION</div>
+    <h1>UNSERE <span class="purple">ACCESSOIRES</span></h1>
+    <p>Besondere Ideen für die Community.</p>
+</section>
+
+<section class="products">
+    <h2>Unsere Accessoires</h2>
+
+    <div class="product-grid">
+
+        <div class="product">
+            <div class="product-image">💌</div>
+            <div class="product-info">
+                <h3>Selbst kreierte Karte</h3>
+                <p>Eine besondere Karte mit eigenen Designs und Motiven.</p>
+                <span class="coming-soon">BALD ERHÄLTLICH</span>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🎀</div>
+            <div class="product-info">
+                <h3>Halsbanner</h3>
+                <p>Ein individuelles Accessoire mit KINKYBOYZ-Design.</p>
+                <span class="coming-soon">BALD ERHÄLTLICH</span>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">✨</div>
+            <div class="product-info">
+                <h3>Weitere Accessoires</h3>
+                <p>Neue Ideen und Designs sind bereits in Planung.</p>
+                <span class="coming-soon">BALD ERHÄLTLICH</span>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-btn">← Zurück zum Shop</a>
+</section>
+
+<footer>
+    © 2026 KINKYBOYZ – Alle Rechte vorbehalten.
+</footer>
+
+</body>
+</html>

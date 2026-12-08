@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINKYBOYZ – Official Shop</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#080808;
+color:white;
+font-family:Arial,sans-serif;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+/* ANIMIERTER NEON-FARBVERLAUF */
+@keyframes neonStreifen{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* Oberster Streifen */
+body::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:3px;
+z-index:9999;
+pointer-events:none;
+background:linear-gradient(90deg,#003cff,#8b00ff,#ff00c8,#00c8ff);
+background-size:300% 100%;
+animation:neonStreifen 8s ease-in-out infinite;
+}
+
+/* Topbar */
+.topbar{
+position:relative;
+text-align:center;
+padding:10px;
+background:#111;
+font-size:12px;
+color:#ddd;
+border-bottom:none;
+}
+
+/* Header */
+header{
+position:relative;
+min-height:90px;
+padding:12px 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+border-bottom:none;
+background:#080808;
+}
+
+/* Farbige Linie unter Header */
+header::after{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:3px;
+background:linear-gradient(90deg,#00c8ff,#8b00ff,#ff00c8,#00c8ff);
+background-size:300% 100%;
+animation:neonStreifen 19s ease-in-out infinite;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.brand img{
+width:65px;
+height:65px;
+object-fit:contain;
+display:block;
+}
+
+.logo{
+font-size:29px;
+font-weight:900;
+font-style:italic;
+background:linear-gradient(90deg,#51d7ff,#8b00ff,#e000ff);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+white-space:nowrap;
+}
+
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+nav a:hover,footer a:hover{
+color:#d000ff;
+}
+
+.header-icons button{
+background:none;
+border:none;
+color:white;
+font-size:24px;
+}
+
+.cart-icon{
+display:inline-flex;
+align-items:center;
+gap:7px;
+}
+
+.cart-count{
+background:#c000ed;
+border-radius:50%;
+min-width:20px;
+height:20px;
+padding:2px 6px;
+font-size:12px;
+line-height:16px;
+text-align:center;
+font-weight:bold;
+}
+
+/* Banner */
+.hero{
+position:relative;
+min-height:430px;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 8%;
+background:
+linear-gradient(rgba(0,0,0,.40),rgba(0,0,0,.65)),
+url("images/banner.jpg/imagesbanner.jpg.png") center center/cover no-repeat;
+border-bottom:1px solid #292929;
+
+}
+
+/* Farbige Linie unter Banner */
+.hero::after{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:3px;
+background:linear-gradient(90deg,#00c8ff,#8b00ff,#ff00c8,#00c8ff);
+background-size:300% 100%;
+animation:neonStreifen 8s ease-in-out infinite;
+}
+
+.hero-content{
+text-align:center;
+background:rgba(0,0,0,.25);
+padding:25px;
+border-radius:12px;
+text-shadow:0 2px 10px #000;
+}
+
+.hero-small{
+letter-spacing:10px;
+margin-bottom:10px;
+}
+
+.hero h1{
+font-size:clamp(32px,5vw,55px);
+font-weight:900;
+font-style:italic;
+}
+
+.purple{color:#c000ed}
+
+.hero p{
+color:#eee;
+font-size:18px;
+margin:15px 0 25px;
+}
+
+.hero-btn{
+display:inline-block;
+padding:12px 30px;
+border:1px solid #c000ed;
+border-radius:25px;
+color:white;
+text-decoration:none;
+}
+
+.hero-btn:hover{background:#a000d5}
+
+/* Produkte */
+.products{padding:30px 7%}
+
+.section-heading{
+display:flex;
+justify-content:space-between;
+margin-bottom:22px;
+}
+
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.product{
+background:#111;
+border:1px solid #292929;
+border-radius:5px;
+overflow:hidden;
+transition:.3s;
+}
+
+.product:hover{
+transform:translateY(-4px);
+border-color:#b900ed;
+box-shadow:0 0 15px #8e00a833;
+}
+
+.product-image{
+height:220px;
+position:relative;
+cursor:pointer;
+overflow:hidden;
+}
+
+.product-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.4s;
+}
+
+.product:hover .product-image img{
+transform:scale(1.05);
+}
+
+.new{
+position:absolute;
+top:10px;
+left:10px;
+background:#b000e9;
+padding:5px 10px;
+border-radius:4px;
+font-size:12px;
+}
+
+.product-info{padding:12px}
+
+.product-info h3{
+font-size:14px;
+margin-bottom:10px;
+font-weight:500;
+}
+
+.price{
+font-size:17px;
+margin-bottom:12px;
+}
+
+.add-cart{
+width:100%;
+background:transparent;
+border:1px solid #555;
+border-radius:25px;
+padding:10px;
+color:white;
+}
+
+.add-cart:hover{
+background:#a000d5;
+border-color:#a000d5;
+}
+
+/* Vorteile */
+.benefits{
+border-top:1px solid #292929;
+border-bottom:1px solid #292929;
+padding:28px 7%;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.benefit{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+font-size:14px;
+}
+
+.benefit span{font-size:25px}
+
+/* Footer */
+footer{
+padding:35px 20px;
+text-align:center;
+color:#888;
+font-size:13px;
+}
+
+footer a{
+color:#ccc;
+text-decoration:none;
+margin:0 9px;
+}
+
+/* Fenster */
+
+/* CROSS-FAHRER ANIMATION */
+.cross-rider {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 99999;
+    font-size: 42px;
+    pointer-events: none;
+    white-space: nowrap;
+    filter: drop-shadow(0 0 8px #c000ed);
+}
+
+.cross-rider .package {
+    position: absolute;
+    top: -13px;
+    left: 24px;
+    font-size: 21px;
+}
+
+.cross-rider.fly {
+    animation: crossFlight 1.4s cubic-bezier(.3,.7,.3,1) forwards;
+}
+
+@keyframes crossFlight {
+    0% {
+        opacity: 1;
+        transform: translate(0,0) scale(1) rotate(-8deg);
+    }
+
+    20% {
+        transform: translate(var(--middle-x),-90px) scale(1.15) rotate(5deg);
+    }
+
+    50% {
+        transform: translate(var(--end-x),var(--middle-y)) scale(1) rotate(-5deg);
+    }
+
+    80% {
+        transform: translate(var(--end-x),var(--end-y)) scale(.8) rotate(5deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--end-x),var(--end-y)) scale(.2);
+        opacity: 0;
+    }
+}
+
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000d;
+z-index:1000;
+overflow-y:auto;
+padding:20px;
+align-items:center;
+justify-content:center;
+}
+
+.modal.active{display:flex}
+
+.modal-content{
+background:#141414;
+border:1px solid #393939;
+border-radius:12px;
+width:100%;
+max-width:850px;
+position:relative;
+padding:30px;
+}
+
+.close{
+position:absolute;
+top:10px;
+right:17px;
+background:none;
+border:none;
+color:white;
+font-size:32px;
+}
+
+.detail-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:center;
+}
+
+.detail-image{
+width:100%;
+max-height:450px;
+object-fit:contain;
+background:#090909;
+border-radius:8px;
+}
+
+.detail-info h2{
+font-size:27px;
+margin-bottom:15px;
+}
+
+.detail-price{
+font-size:25px;
+color:#d000ed;
+margin:20px 0;
+}
+
+.detail-description{
+color:#aaa;
+line-height:1.7;
+font-size:14px;
+}
+
+.quantity{
+display:flex;
+align-items:center;
+gap:15px;
+margin:22px 0;
+}
+
+.quantity button{
+background:#252525;
+color:white;
+border:1px solid #555;
+width:35px;
+height:35px;
+border-radius:5px;
+font-size:18px;
+}
+
+.primary-btn{
+width:100%;
+background:linear-gradient(90deg,#8c00d9,#d000ed);
+color:white;
+border:none;
+border-radius:7px;
+padding:15px;
+font-size:15px;
+font-weight:bold;
+}
+
+.primary-btn:hover{
+box-shadow:0 0 18px #a000d5;
+}
+
+/* Warenkorb */
+.cart-content{max-width:650px}
+
+.cart-content h2{
+font-size:26px;
+margin-bottom:25px;
+}
+
+.cart-item{
+display:flex;
+align-items:center;
+gap:15px;
+border-bottom:1px solid #333;
+padding:15px 0;
+}
+
+.cart-item img{
+width:75px;
+height:85px;
+object-fit:cover;
+border-radius:5px;
+}
+
+.cart-item-info{flex:1}
+
+.cart-item-info h3{
+font-size:14px;
+margin-bottom:8px;
+}
+
+.cart-item-info p{color:#c000ed}
+
+.remove{
+background:none;
+color:#aaa;
+border:none;
+font-size:19px;
+}
+
+.cart-total{
+display:flex;
+justify-content:space-between;
+font-size:20px;
+font-weight:bold;
+margin:25px 0;
+}
+
+.empty-cart{
+text-align:center;
+color:#999;
+padding:30px 0;
+}
+
+.continue{
+display:block;
+margin-top:18px;
+text-align:center;
+color:#bbb;
+background:none;
+border:none;
+width:100%;
+}
+
+.toast{
+display:none;
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+background:#9200cf;
+color:white;
+padding:14px 22px;
+border-radius:25px;
+z-index:2000;
+}
+
+/* Impressum und Datenschutz */
+.page{
+display:none;
+min-height:65vh;
+padding:50px 7%;
+}
+
+.page.active{display:block}
+
+.page-inner{
+max-width:850px;
+margin:auto;
+}
+
+.page h1{
+font-size:34px;
+margin-bottom:30px;
+}
+
+.page h2{
+color:#cf00ed;
+font-size:19px;
+margin:30px 0 12px;
+}
+
+.page p{
+color:#ccc;
+line-height:1.8;
+margin-bottom:12px;
+}
+
+.page a{color:#d000ed}
+
+.back-btn{
+display:inline-block;
+margin-top:30px;
+padding:12px 25px;
+border:1px solid #ce00ed;
+border-radius:25px;
+color:white;
+text-decoration:none;
+}
+
+/* Handy-Ansicht */
+@media(max-width:800px){
+
+header{
+padding:12px 4%;
+flex-wrap:wrap;
+}
+
+.brand{gap:8px}
+
+.brand img{
+width:48px;
+height:48px;
+}
+
+.logo{font-size:22px}
+
+nav{
+order:3;
+width:100%;
+overflow-x:auto;
+gap:22px;
+padding:10px 0;
+}
+
+nav a{white-space:nowrap}
+
+.hero{
+min-height:320px;
+justify-content:center;
+padding:25px 4%;
+background-position:center;
+}
+
+.hero h1{font-size:33px}
+
+.hero-small{
+font-size:11px;
+letter-spacing:6px;
+}
+
+.products{padding:25px 4%}
+
+.product-grid{
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.product-image{height:180px}
+
+.product-info h3{font-size:12px}
+
+.add-cart{font-size:11px}
+
+.benefits{
+grid-template-columns:repeat(2,1fr);
+gap:22px 5px;
+padding:25px 3%;
+}
+
+.benefit{font-size:11px}
+
+.detail-layout{
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.detail-image{max-height:300px}
+
+.modal-content{padding:25px 18px}
+
+.detail-info h2{font-size:22px}
+
+.page{padding:30px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+📦 Kostenloser Versand ab 50 € | 🔒 Diskrete Verpackung
+</div>
+
+<header>
+
+<div class="brand">
+<img src="images/logo.png" alt="NOVA X LEON Logo">
+<div class="logo">KINKYBOYZ</div>
+</div>
+
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#kalender" onclick="showPage('home')">Kalender</a>
+<a href="#accessoires" onclick="showPage('home')">Accessoires</a>
+<a href="#about" onclick="showPage('home')">Über uns</a>
+</nav>
+
+<div class="header-icons">
+<button class="cart-icon" onclick="openCart()">
+🛒<span class="cart-count" id="cartCount" style="display:none">0</span>
+</button>
+</div>
+
+</header>
+
+<div id="homePage">
+
+<section class="hero">
+<div class="hero-content">
+<div class="hero-small">KINKYBOYZ</div>
+<h1>FETISCH <span class="purple">KALENDER</span></h1>
+<p>Dein Kalender – Jetzt sichern!</p>
+<a href="#kalender" class="hero-btn">Zum Shop →</a>
+</div>
+</section>
+
+<section class="products" id="kalender">
+<div class="section-heading">
+<h2>Unsere Kalender</h2>
+</div>
+<div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="products" id="accessoires">
+<h2>Unsere Accessoires</h2>
+<p style="color:#999;margin-top:12px">
+Entdecke bald unsere Accessoires.
+</p>
+</section>
+
+<section class="products" id="about">
+<h2>Über KINKYBOYZ</h2>
+<p style="color:#aaa;margin-top:12px;line-height:1.7">
+Willkommen bei KINKYBOYZ! Entdecke unsere Kalender und Produkte für die Community.
+</p>
+</section>
+
+<section class="benefits">
+<div class="benefit"><span>♧</span>Sichere Zahlung</div>
+<div class="benefit"><span>🚚</span>Schneller Versand</div>
+<div class="benefit"><span>◇</span>Diskrete Verpackung</div>
+<div class="benefit"><span>♡</span>Mit Liebe für die Community</div>
+</section>
+
+</div>
+
+<section class="page" id="impressumPage">
+<div class="page-inner">
+<h1>Impressum</h1>
+<h2>Angaben gemäß § 5 DDG</h2>
+<p><strong>Shopname:</strong> KINKYBOYZ</p>
+<p><strong>Inhaber:</strong> Noah Soragna</p>
+<p><strong>Unternehmensname und Rechtsform:</strong><br>
+[Tatsächlichen Firmennamen und Rechtsform eintragen]</p>
+<p><strong>Geschäftsanschrift:</strong><br>
+[Straße und Hausnummer]<br>[PLZ und Ort]<br>Deutschland</p>
+
+<h2>Unternehmensregistrierung</h2>
+<p><strong>Sitz des Unternehmens:</strong><br>
+[Ort der Gewerbeanmeldung]</p>
+<p><strong>Handelsregister:</strong><br>
+[Registergericht und Registernummer, falls eingetragen]</p>
+
+<h2>Kontakt</h2>
+<p><strong>E-Mail:</strong><br>[Geschäftliche E-Mail-Adresse]</p>
+<p><strong>Telefon:</strong><br>[Geschäftliche Telefonnummer, soweit erforderlich]</p>
+
+<h2>Steuerliche Angaben</h2>
+<p><strong>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG:</strong><br>
+[USt-IdNr. eintragen, falls vorhanden]</p>
+<p><strong>Wirtschafts-Identifikationsnummer:</strong><br>
+[Falls zugeteilt]</p>
+
+<h2>Verantwortlich für den Inhalt</h2>
+<p>Noah Soragna<br>[Anschrift]</p>
+<a href="#" class="back-btn" onclick="showPage('home')">← Zurück zum Shop</a>
+</div>
+</section>
+
+<section class="page" id="datenschutzPage">
+<div class="page-inner">
+<h1>Datenschutzerklärung</h1>
+
+<h2>1. Verantwortlicher</h2>
+<p>
+KINKYBOYZ<br>
+Noah Soragna<br>
+[Geschäftsanschrift]<br>
+E-Mail: [Geschäftliche E-Mail-Adresse]
+</p>
+
+<h2>2. Allgemeine Hinweise</h2>
+<p>
+Der Schutz personenbezogener Daten ist uns wichtig. Personenbezogene Daten werden nur im Rahmen der geltenden Datenschutzgesetze verarbeitet.
+</p>
+
+<h2>3. Server und Zugriffsdaten</h2>
+<p>
+Beim Besuch einer Website können durch den Hosting-Anbieter technische Zugriffsdaten wie IP-Adresse, Zeitpunkt und Browserinformationen verarbeitet werden.
+</p>
+
+<h2>4. Bestellungen</h2>
+<p>
+Wenn du eine Bestellung aufgibst, werden die für die Bestellabwicklung erforderlichen Daten verarbeitet. Die konkreten Angaben hängen vom eingesetzten Shopsystem ab.
+</p>
+
+<h2>5. Deine Rechte</h2>
+<p>
+Du hast im Rahmen der gesetzlichen Voraussetzungen Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit.
+</p>
+
+<h2>6. Kontakt zum Datenschutz</h2>
+<p>
+Bei Fragen zum Datenschutz erreichst du uns unter:<br>
+[Geschäftliche E-Mail-Adresse]
+</p>
+
+<a href="#" class="back-btn" onclick="showPage('home')">← Zurück zum Shop</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 KINKYBOYZ – Alle Rechte vorbehalten.</p>
+<br>
+<a href="#" onclick="showPage('impressum')">Impressum</a> |
+<a href="#" onclick="showPage('datenschutz')">Datenschutz</a> |
+<a href="mailto:DEINE-EMAIL@BEISPIEL.DE">Kontakt</a>
+</footer>
+
+<!-- PRODUKT-FENSTER -->
+<div class="modal" id="productModal" onclick="outsideClose(event,'productModal')">
+<div class="modal-content">
+<button class="close" onclick="closeModal('productModal')">×</button>
+
+<div class="detail-layout">
+<img class="detail-image" id="detailImage" src="" alt="Produkt">
+
+<div class="detail-info">
+<h2 id="detailName"></h2>
+<div class="detail-price" id="detailPrice"></div>
+
+<p class="detail-description">
+Entdecke deinen Kalender von KINKYBOYZ. Ein besonderes Produkt für deine Sammlung.
+</p>
+
+<div class="quantity">
+<span>Menge:</span>
+<button onclick="changeQuantity(-1)">−</button>
+<span id="quantity">1</span>
+<button onclick="changeQuantity(1)">+</button>
+</div>
+
+<button class="primary-btn" onclick="addDetailToCart()">
+🛒 In den Warenkorb
+</button>
+
+<p style="color:#888;font-size:12px;margin-top:15px">
+🔒 Diskrete Verpackung
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- WARENKORB -->
+<div class="modal" id="cartModal" onclick="outsideClose(event,'cartModal')">
+<div class="modal-content cart-content">
+<button class="close" onclick="closeModal('cartModal')">×</button>
+
+<h2>Dein Warenkorb 🛒</h2>
+<div id="cartItems"></div>
+
+<div id="cartFooter" style="display:none">
+<div class="cart-total">
+<span>Gesamtsumme:</span>
+<span id="cartTotal">0,00 €</span>
+</div>
+
+<button class="primary-btn" onclick="checkout()">
+Jetzt kostenpflichtig bezahlen →
+</button>
+
+<p style="color:#888;font-size:12px;text-align:center;margin-top:12px">
+Versandkosten werden im nächsten Schritt berechnet.
+</p>
+</div>
+
+<button class="continue" onclick="closeModal('cartModal')">
+← Weiter einkaufen
+</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products=[
+{name:"KINKYBOYZ Kalender 2027",price:24.90,image:"./images/kalender1.webp"},
+{name:"Puppy Kalender 2026",price:24.90,image:"./images/kalender2.webp"},
+{name:"Rubber Kalender 2026",price:24.90,image:"images/kalender3.jpg"},
+{name:"Femboy Kalender 2026",price:24.90,image:"images/kalender4.jpg"}
+];
+
+let cart=[];
+let selectedProduct=0;
+let quantity=1;
+
+function formatPrice(price){
+return price.toLocaleString("de-DE",{
+style:"currency",
+currency:"EUR"
+});
+}
+
+function renderProducts(){
+document.getElementById("productGrid").innerHTML=products.map((p,i)=>`
+<div class="product">
+<div class="product-image" onclick="openProduct(${i})">
+${i<2?'<span class="new">Neu</span>':''}
+<img src="${p.image}" alt="${p.name}">
+</div>
+
+<div class="product-info">
+<h3>${p.name}</h3>
+<div class="price">${formatPrice(p.price)}</div>
+<button class="add-cart" onclick="openProduct(${i})">
+Produkt ansehen →
+</button>
+</div>
+</div>
+`).join("");
+}
+
+function openProduct(index){
+selectedProduct=index;
+quantity=1;
+
+const p=products[index];
+
+document.getElementById("detailImage").src=p.image;
+document.getElementById("detailName").textContent=p.name;
+document.getElementById("detailPrice").textContent=formatPrice(p.price);
+document.getElementById("quantity").textContent=quantity;
+
+document.getElementById("productModal").classList.add("active");
+}
+
+function changeQuantity(amount){
+quantity=Math.max(1,quantity+amount);
+document.getElementById("quantity").textContent=quantity;
+}
+
+function addDetailToCart(){
+function launchCrossRider(){
+
+    const cartButton = document.querySelector(".cart-icon");
+
+    const target = cartButton.getBoundingClientRect();
+
+    const startX = window.innerWidth * 0.15;
+    const startY = window.innerHeight * 0.65;
+
+    const rider = document.createElement("div");
+
+    rider.className = "cross-rider";
+    rider.innerHTML = '🏍️<span class="package">📦</span>';
+
+    rider.style.left = startX + "px";
+    rider.style.top = startY + "px";
+
+    rider.style.setProperty("--middle-x",
+        (target.left - startX) / 2 + "px");
+
+    rider.style.setProperty("--end-x",
+        (target.left - startX) + "px");
+
+    rider.style.setProperty("--middle-y",
+        (target.top - startY) + "px");
+
+    rider.style.setProperty("--end-y",
+        (target.top - startY) + "px");
+
+    document.body.appendChild(rider);
+
+    rider.classList.add("fly");
+
+    setTimeout(() => {
+        rider.remove();
+    },3600);
+}
+
+const p=products[selectedProduct];
+const existing=cart.find(item=>item.name===p.name);
+
+if(existing){
+existing.quantity+=quantity;
+}else{
+cart.push({...p,quantity});
+}
+
+updateCartCount();
+launchCrossRider();
+closeModal("productModal");
+showToast("✓ Produkt wurde hinzugefügt!");
+}
+
+function updateCartCount(){
+const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+const badge=document.getElementById("cartCount");
+
+badge.textContent=count;
+badge.style.display=count>0?"inline-block":"none";
+}
+
+function openCart(){
+renderCart();
+document.getElementById("cartModal").classList.add("active");
+}
+
+function renderCart(){
+const container=document.getElementById("cartItems");
+const footer=document.getElementById("cartFooter");
+
+if(cart.length===0){
+container.innerHTML='<div class="empty-cart">Dein Warenkorb ist noch leer.<br><br>Entdecke unsere Kalender!</div>';
+footer.style.display="none";
+return;
+}
+
+container.innerHTML=cart.map((item,index)=>`
+<div class="cart-item">
+<img src="${item.image}" alt="${item.name}">
+
+<div class="cart-item-info">
+<h3>${item.name}</h3>
+<p>${formatPrice(item.price)}</p>
+<small style="color:#999">Menge: ${item.quantity}</small>
+</div>
+
+<button class="remove" onclick="removeItem(${index})">✕</button>
+</div>
+`).join("");
+
+const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+
+document.getElementById("cartTotal").textContent=formatPrice(total);
+footer.style.display="block";
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCartCount();
+renderCart();
+}
+
+function checkout(){
+alert("Dies ist eine Shop-Demo. Für echte Bestellungen muss zuerst ein sicheres Shopsystem mit Zahlungsanbieter und Bestellabwicklung eingerichtet werden. Es wurde noch keine Zahlung ausgelöst.");
+}
+
+function closeModal(id){
+document.getElementById(id).classList.remove("active");
+}
+
+function outsideClose(event,id){
+if(event.target.id===id){
+closeModal(id);
+}
+}
+
+function showToast(message){
+const toast=document.getElementById("toast");
+
+toast.textContent=message;
+toast.style.display="block";
+
+setTimeout(()=>{
+toast.style.display="none";
+},2000);
+}
+
+function showPage(page){
+document.getElementById("homePage").style.display=
+page==="home"?"block":"none";
+
+document.getElementById("impressumPage").classList.toggle(
+"active",page==="impressum"
+);
+
+document.getElementById("datenschutzPage").classList.toggle(
+"active",page==="datenschutz"
+);
+
+closeModal("cartModal");
+closeModal("productModal");
+window.scrollTo(0,0);
+}
+
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"){
+closeModal("productModal");
+closeModal("cartModal");
+}
+});
+
+renderProducts();
+updateCartCount();
+</script>
+
+</body>
+</html>
